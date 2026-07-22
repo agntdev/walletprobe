@@ -7,7 +7,7 @@
         "expect": [
           {
             "method": "sendMessage",
-            "payload": { "text": "👋 Welcome! Tap a button below to get started." }
+            "payload": { "text": "👋 Welcome! Tap a button below to get started.\n\nNo scans configured yet — tap 📅 Schedule to set one up." }
           }
         ]
       }

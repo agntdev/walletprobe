@@ -3,17 +3,15 @@
     "name": "/last_reports",
     "steps": [
       {
+        "send": { "text": "/last_reports" },
         "expect": [
           {
             "method": "sendMessage",
             "payload": {
-              "text": "List recent vulnerability findings with summary details"
+              "text": "📊 Vulnerability reports\n\nNo reports yet. Reports are generated when scans find issues.\nSet up a schedule and targets to start scanning."
             }
           }
-        ],
-        "send": {
-          "text": "/last_reports"
-        }
+        ]
       }
     ]
   }
