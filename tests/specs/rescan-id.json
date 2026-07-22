@@ -1,0 +1,20 @@
+[
+  {
+    "name": "Rescan",
+    "steps": [
+      {
+        "expect": [
+          {
+            "method": "sendMessage",
+            "payload": {
+              "text": "Trigger re-scan of specific finding"
+            }
+          }
+        ],
+        "send": {
+          "callback": "rescan:{id}"
+        }
+      }
+    ]
+  }
+]
