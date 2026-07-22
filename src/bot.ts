@@ -1,15 +1,40 @@
 import { Composer } from "grammy";
 import { createBot, type BotContext } from "./toolkit/index.js";
 import type { StorageAdapter } from "grammy";
+import { DomainStorage } from "./storage.js";
+
+export type FlowStep =
+  | "idle"
+  | "awaiting_schedule"
+  | "awaiting_chain"
+  | "awaiting_target";
 
 // The per-chat session shape (ephemeral conversation state only). Extend as the
 // bot grows. Durable domain data must NOT live here — use the toolkit's
 // persistent storage (see AGENTS.md).
 export interface Session {
-  // example: step?: "awaiting_amount";
+  step?: FlowStep;
 }
 
 export type Ctx = BotContext<Session>;
+
+// Singleton domain storage using an in-memory adapter.
+let _domainStorage: DomainStorage | undefined;
+
+export function getDomainStorage(): DomainStorage {
+  if (!_domainStorage) {
+    // Use a simple in-memory adapter for domain data.
+    // In production, this would be backed by Redis.
+    const store = new Map<string, unknown>();
+    const adapter: StorageAdapter<unknown> = {
+      read: async (key) => store.get(key) as unknown,
+      write: async (key, value) => { store.set(key, value); },
+      delete: async (key) => { store.delete(key); },
+    };
+    _domainStorage = new DomainStorage(adapter);
+  }
+  return _domainStorage;
+}
 
 /**
  * BuildBotOptions lets a runtime-specific ENTRY POINT (never a feature handler)

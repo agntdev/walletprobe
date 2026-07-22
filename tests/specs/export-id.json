@@ -3,17 +3,15 @@
     "name": "Export Report",
     "steps": [
       {
+        "send": { "callback": "export:{id}" },
         "expect": [
           {
             "method": "sendMessage",
             "payload": {
-              "text": "Download full JSON report for finding"
+              "text": "📄 Report exported\n\nReport {id} is ready.\nFull JSON report will be sent as a document."
             }
           }
-        ],
-        "send": {
-          "callback": "export:{id}"
-        }
+        ]
       }
     ]
   }

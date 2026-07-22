@@ -3,17 +3,15 @@
     "name": "Rescan",
     "steps": [
       {
+        "send": { "callback": "rescan:{id}" },
         "expect": [
           {
-            "method": "sendMessage",
+            "method": "editMessageText",
             "payload": {
-              "text": "Trigger re-scan of specific finding"
+              "text": "🔄 Rescan triggered\n\nRe-scanning finding {id}…\nYou'll receive an update when the scan completes."
             }
           }
-        ],
-        "send": {
-          "callback": "rescan:{id}"
-        }
+        ]
       }
     ]
   }

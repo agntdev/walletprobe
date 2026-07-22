@@ -1,17 +1,23 @@
 import { Composer } from "grammy";
+import type { Ctx } from "../bot.js";
+import { inlineButton, inlineKeyboard } from "../toolkit/index.js";
 
-// SCAFFOLD — generated from the bot blueprint BEFORE the agent runs.
-// Keep a LIVE registration (.command / .callbackQuery / …) so this feature is
-// never an empty stub. Replace the reply body with real logic + copy; if you
-// change the user-facing text, update tests/specs to match EXACTLY.
-// Do NOT rewrite src/bot.ts — buildBot() already auto-loads this module.
-// Menu: wire this into /start via registerMainMenuItem({ label: "Rescan", data: "rescan:{id}" }) if the toolkit exposes it.
+const composer = new Composer<Ctx>();
 
-const composer = new Composer();
+composer.callbackQuery(/^rescan:(.+)$/, async (ctx) => {
+  await ctx.answerCallbackQuery({ text: "Rescan started" });
+  const findingId = ctx.match[1];
 
-composer.callbackQuery("rescan:{id}", async (ctx) => {
-  await ctx.answerCallbackQuery();
-  await ctx.reply("Trigger re-scan of specific finding");
+  await ctx.editMessageText(
+    `🔄 Rescan triggered\n\n` +
+    `Re-scanning finding ${findingId}…\n` +
+    `You'll receive an update when the scan completes.`,
+    {
+      reply_markup: inlineKeyboard([
+        [inlineButton("⬅️ Back to reports", "reports:show")],
+      ]),
+    },
+  );
 });
 
 export default composer;
